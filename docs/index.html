@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdAgent - 让营销更轻松</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="logo-area">
+                    <div class="brand-block">
+                        <div class="brand-mark">AI</div>
+                        <div class="brand-name">智能营销平台</div>
+                    </div>
+                    <button class="toggle-icon-btn" id="sidebarToggle" aria-label="收起侧边栏">
+                        <i class="ri-layout-right-line toggle-icon"></i>
+                    </button>
+                </div>
+                
+                <button class="btn-new-task">
+                    <div class="task-inner">
+                        <span class="task-icon-wrap"><i class="ri-add-line"></i></span>
+                        <span class="task-label">新建任务</span>
+                    </div>
+                    <div class="shortcut">
+                        <kbd>⌘</kbd> <kbd>K</kbd>
+                    </div>
+                </button>
+                
+                <div class="search-box">
+                    <i class="ri-search-line"></i>
+                    <span class="search-text">搜索历史记录</span>
+                </div>
+
+                <div class="nav-list">
+                    <a href="#" class="nav-item active">
+                        <i class="ri-folder-2-line"></i>
+                        <span class="nav-text">资产中心</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="ri-gallery-line"></i>
+                        <span class="nav-text">创意画廊</span>
+                    </a>
+                </div>
+
+                <div class="nav-group-title">Agent实验室</div>
+                <div class="nav-list">
+                    <a href="#" class="nav-item">
+                        <i class="ri-radar-line"></i>
+                        <span class="nav-text">营销实验室</span>
+                        <span class="badge">New</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="ri-brush-3-line"></i>
+                        <span class="nav-text">创意工坊</span>
+                        <span class="badge">New</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="ri-bar-chart-box-line"></i>
+                        <span class="nav-text">数据专家</span>
+                    </a>
+                </div>
+
+                <div class="nav-group-title">扩展设定</div>
+                <div class="nav-list">
+                    <a href="#" class="nav-item">
+                        <i class="ri-user-settings-line"></i>
+                        <span class="nav-text">探索角色</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="history-accordion">
+                    <span class="history-label">任务记录</span>
+                    <i class="ri-arrow-down-s-line"></i>
+                </div>
+                
+                <div class="debug-role" style="margin-top: 10px; font-size:12px; color: #999;">
+                    <select id="roleSelect" style="background:transparent; border:none; outline:none; color:#666; font-size:11px;">
+                        <option value="ua">优化师视角</option>
+                        <option value="creative">设计师视角</option>
+                        <option value="director">管理层视角</option>
+                    </select>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-container">
+            <header class="topbar">
+                <div class="topbar-icons">
+                    <button class="icon-btn"><i class="ri-file-text-line"></i></button>
+                    <button class="icon-btn"><i class="ri-gift-line"></i></button>
+                    <button class="icon-btn"><i class="ri-customer-service-2-line"></i></button>
+                    <button class="icon-btn action-text"><i class="ri-download-2-line"></i> 下载</button>
+                    <button class="pill-btn"><span class="coin">Ⓜ️</span> 1200</button>
+                </div>
+            </header>
+
+            <div class="center-stage" id="centerStage">
+                <h1 class="main-title">AdAgent, 让营销更轻松</h1>
+                
+                <!-- 容器设为相对定位供弹窗依赖 -->
+                <div class="huge-input-wrapper" id="composerBox">
+                    
+                    <!-- Skill 弹出选单 -->
+                    <div id="skillMenu" class="skill-menu" style="display: none;">
+                        <div class="skill-menu-header">Skills 技能库</div>
+                        <div class="skill-item" data-skill="营销策略" data-placeholder="输入产品文档或拉新目标，自动为您生成人群和出价策略">
+                            <i class="ri-radar-line"></i> 营销策略
+                        </div>
+                        <div class="skill-item" data-skill="广告文案" data-placeholder="输入核心卖点，为您召回高转化爆款并生成对应的拍摄分镜">
+                            <i class="ri-edit-line"></i> 广告文案
+                        </div>
+                        <div class="skill-item" data-skill="素材裂变" data-placeholder="选中画廊或素材库中的背景图，配置需适配的平台尺寸">
+                            <i class="ri-brush-3-line"></i> 素材裂变
+                        </div>
+                        <div class="skill-item" data-skill="数据归因" data-placeholder="输入需要透视的考核周期与渠道维度，拉取 ROI 漏斗大盘">
+                            <i class="ri-bar-chart-2-line"></i> 数据归因
+                        </div>
+                        <div class="skill-item" data-skill="AB实验" data-placeholder="指明需要验证的变量体系，生成完整的实验模板">
+                            <i class="ri-test-tube-line"></i> AB实验
+                        </div>
+                    </div>
+
+                    <!-- 使用 contenteditable 替代 textarea 支持富文本标签 -->
+                    <div class="main-textarea" id="mainInput" contenteditable="true" data-placeholder="输入 “/” 唤起智能营销 Skill，或直接描述完整需求交由系统规划工作流..."></div>
+                    
+                    <div class="input-toolbar">
+                        <div class="toolbar-left">
+                            <button class="tool-icon"><i class="ri-attachment-2"></i></button>
+                            <button class="tool-icon"><i class="ri-equalizer-line"></i></button>
+                            <button class="tool-btn"><i class="ri-box-3-line"></i> Skill 技能库</button>
+                        </div>
+                        <div class="toolbar-right">
+                            <span class="model-name">AdAgent-v2.0</span>
+                            <button class="tool-icon"><i class="ri-flashlight-line"></i></button>
+                            <button class="tool-icon"><i class="ri-settings-4-line"></i></button>
+                            <button class="send-btn" id="btnSend"><i class="ri-arrow-up-line"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-stage" id="contentStage" style="display:none;"></div>
+            <div class="chat-dock" id="chatDock" style="display:none;"></div>
+        </main>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
